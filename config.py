@@ -1,5 +1,5 @@
 # -------------------------- DEFINING GLOBAL VARIABLES -------------------------
 selectionbar_color = '#eff5f6'
-sidebar_color = '#F5E1FD'
-header_color = '#53366b'
+sidebar_color = "#DCA870"
+header_color = "#A25C22"
 visualisation_frame_color = "#ffffff"
