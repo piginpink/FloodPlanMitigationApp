@@ -6,10 +6,10 @@ class TkinterApp(tk.Tk):
         super().__init__()
         self.ui = UIFramework(self)
 
-
 def main():
     root = TkinterApp()
     root.mainloop()
 
 if __name__ == "__main__":
     main()
+
