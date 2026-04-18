@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flood Mitigation Tool</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background: #edf2f7;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background: #1a365d;
+        color: white;
+        padding: 14px 28px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      header h1 {
+        font-size: 1.1rem;
+      }
+
+      .fema-btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        font-weight: 600;
+        transition:
+          background 0.15s,
+          opacity 0.15s;
+      }
+      .fema-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      #render-btn {
+        background: #2b6cb0;
+        color: white;
+        margin-left: auto;
+      }
+      #render-btn:hover:not(:disabled) {
+        background: #2c5282;
+      }
+      #reset-btn {
+        background: #e2e8f0;
+        color: #4a5568;
+      }
+      #reset-btn:hover:not(:disabled) {
+        background: #cbd5e0;
+      }
+
+      .search-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        background: white;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      #city-input {
+        flex: 1;
+        max-width: 400px;
+        padding: 9px 14px;
+        border: 1px solid #cbd5e0;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        outline: none;
+      }
+      #city-input:focus {
+        border-color: #4299e1;
+      }
+      #search-btn {
+        padding: 9px 20px;
+        background: #2b6cb0;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+      #search-btn:hover {
+        background: #2c5282;
+      }
+      #city-label {
+        font-size: 0.82rem;
+        color: #718096;
+      }
+      #search-error {
+        font-size: 0.82rem;
+        color: #c53030;
+        display: none;
+      }
+
+      #map-wrap {
+        margin: 18px 28px 0;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      #map {
+        height: 520px;
+        width: 100%;
+      }
+
+      #map-placeholder {
+        height: 520px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #a0aec0;
+        gap: 8px;
+        background: #f7fafc;
+      }
+      #map-placeholder svg {
+        opacity: 0.35;
+      }
+      #map-placeholder p {
+        font-size: 0.95rem;
+      }
+
+      #elev-bar {
+        margin: 0 28px;
+        background: white;
+        border-radius: 0 0 10px 10px;
+        border-top: 1px solid #e2e8f0;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-height: 56px;
+      }
+      #elev-prompt {
+        font-size: 0.8rem;
+        color: #a0aec0;
+      }
+      .elev-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2b6cb0;
+        line-height: 1;
+      }
+      .elev-value.risk {
+        color: #c53030;
+      }
+      .elev-value.water {
+        color: #718096;
+      }
+      .elev-sub {
+        font-size: 0.78rem;
+        color: #718096;
+        margin-top: 2px;
+      }
+      .risk-badge {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+      .risk-badge.high {
+        background: #fed7d7;
+        color: #9b2c2c;
+      }
+      .risk-badge.medium {
+        background: #fefcbf;
+        color: #744210;
+      }
+      .risk-badge.low {
+        background: #c6f6d5;
+        color: #22543d;
+      }
+      .risk-badge.water {
+        background: #bee3f8;
+        color: #2c5282;
+      }
+
+      #legend {
+        display: none;
+        margin: 10px 28px 18px;
+        background: white;
+        border-radius: 8px;
+        padding: 10px 18px;
+        align-items: center;
+        gap: 20px;
+        font-size: 0.78rem;
+        color: #4a5568;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      #legend strong {
+        color: #2d3748;
+      }
+      .leg-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .leg-swatch {
+        width: 14px;
+        height: 14px;
+        border-radius: 2px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Flood Mitigation Tool</h1>
+      <button id="render-btn" class="fema-btn" onclick="renderFEMA()" disabled>
+        Render Elevation Risk
+      </button>
+      <button id="reset-btn" class="fema-btn" onclick="resetFEMA()" disabled>
+        Reset FEMA Regions
+      </button>
+    </header>
+
+    <div class="search-row">
+      <input
+        id="city-input"
+        type="text"
+        placeholder="Enter a city (e.g. Philadelphia, PA)"
+        onkeydown="if (event.key === 'Enter') searchCity();"
+      />
+      <button id="search-btn" onclick="searchCity()">Search</button>
+      <span id="city-label"></span>
+      <span id="search-error"></span>
+    </div>
+
+    <div id="map-wrap">
+      <div id="map-placeholder">
+        <svg
+          width="48"
+          height="48"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#4a5568"
+          stroke-width="1.5"
+        >
+          <path
+            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+          />
+          <circle cx="12" cy="9" r="2.5" />
+        </svg>
+        <p>Search for a city above to load the map</p>
+      </div>
+    </div>
+
+    <div id="elev-bar">
+      <span id="elev-prompt"
+        >Search a city, then click the map to query elevation</span
+      >
+    </div>
+
+    <div id="legend">
+      <strong>FEMA Flood Zones:</strong>
+      <div class="leg-item">
+        <div class="leg-swatch" style="background: #e53e3e"></div>
+        Zone AE / A
+      </div>
+      <div class="leg-item">
+        <div class="leg-swatch" style="background: #c05621"></div>
+        Zone VE / V
+      </div>
+      <div class="leg-item">
+        <div class="leg-swatch" style="background: #d69e2e"></div>
+        Zone X (shaded)
+      </div>
+      <div class="leg-item">
+        <div class="leg-swatch" style="background: #68d391; opacity: 0.5"></div>
+        Zone X
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      let map = null;
+      let femaLayers = [];
+      let gridLayers = [];
+      let maskLayer = null;
+      let borderLayer = null;
+      let marker = null;
+      let currentBbox = null;
+      let currentGeojson = null;
+      let renderedFemaKeys = new Set();
+      let renderedGridKeys = new Set();
+
+      function initMap(lat, lon, bbox, geojson) {
+        const wrap = document.getElementById("map-wrap");
+        if (!map) {
+          wrap.innerHTML = '<div id="map"></div>';
+          map = L.map("map", {
+            dragging: true,
+            touchZoom: true,
+            scrollWheelZoom: true,
+            doubleClickZoom: false,
+            boxZoom: false,
+            keyboard: false,
+            maxBoundsViscosity: 1.0,
+            zoomSnap: 0.5,
+          });
+
+          L.tileLayer(
+            "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+            {
+              attribution: "© OpenStreetMap © CartoDB",
+              maxZoom: 19,
+            },
+          ).addTo(map);
+
+          map.on("click", onMapClick);
+
+          map.createPane("riskPane").style.zIndex = 401;
+          map.createPane("femaPane").style.zIndex = 402;
+          map.createPane("maskPane").style.zIndex = 403;
+          map.createPane("borderPane").style.zIndex = 404;
+          map.getPane("riskPane").style.pointerEvents = "none";
+          map.getPane("maskPane").style.pointerEvents = "none";
+          map.getPane("borderPane").style.pointerEvents = "none";
+        }
+
+        femaLayers.forEach((l) => map.removeLayer(l));
+        femaLayers = [];
+        gridLayers.forEach((l) => map.removeLayer(l));
+        gridLayers = [];
+        renderedFemaKeys.clear();
+        renderedGridKeys.clear();
+        if (maskLayer) {
+          map.removeLayer(maskLayer);
+          maskLayer = null;
+        }
+        if (borderLayer) {
+          map.removeLayer(borderLayer);
+          borderLayer = null;
+        }
+
+        if (bbox) {
+          const [south, north, west, east] = bbox.map(Number);
+          const bounds = L.latLngBounds([
+            [south, west],
+            [north, east],
+          ]);
+          map.fitBounds(bounds, { animate: false });
+          map.setMaxBounds(bounds);
+          map.setMinZoom(map.getZoom());
+          map.setMaxZoom(18);
+        } else {
+          map.setView([lat, lon], 13);
+        }
+
+        if (geojson) {
+          const worldRing = [
+            [-180, -90],
+            [-180, 90],
+            [180, 90],
+            [180, -90],
+            [-180, -90],
+          ];
+          let holes = [];
+          if (geojson.type === "Polygon") {
+            holes = [geojson.coordinates[0]];
+          } else if (geojson.type === "MultiPolygon") {
+            holes = geojson.coordinates.map((p) => p[0]);
+          }
+          maskLayer = L.geoJSON(
+            {
+              type: "Feature",
+              geometry: { type: "Polygon", coordinates: [worldRing, ...holes] },
+            },
+            {
+              pane: "maskPane",
+              style: {
+                fillColor: "#64748b",
+                fillOpacity: 0.72,
+                fillRule: "evenodd",
+                stroke: false,
+              },
+            },
+          ).addTo(map);
+
+          borderLayer = L.geoJSON(geojson, {
+            pane: "borderPane",
+            style: { fill: false, color: "#1e3a5f", weight: 2, opacity: 0.9 },
+          }).addTo(map);
+        }
+      }
+
+      const RISK_STYLE = {
+        extreme: { fill: "#6b0f1a", opacity: 0.7 },
+        very_high: { fill: "#c53030", opacity: 0.62 },
+        high: { fill: "#e53e3e", opacity: 0.55 },
+        moderate_high: { fill: "#dd6b20", opacity: 0.48 },
+        moderate: { fill: "#d69e2e", opacity: 0.38 },
+        low_moderate: { fill: "#68d391", opacity: 0.25 },
+        low: { fill: "#276749", opacity: 0.16 },
+        unknown: { fill: "#a0aec0", opacity: 0.12 },
+      };
+
+      function gridCellStyle(feature) {
+        const s =
+          RISK_STYLE[feature.properties.risk_tier] || RISK_STYLE.unknown;
+        return {
+          fillColor: s.fill,
+          fillOpacity: s.opacity,
+          stroke: false,
+          weight: 0,
+        };
+      }
+
+      async function loadRiskGrid() {
+        if (!map) return;
+        const b = map.getBounds();
+        const south = b.getSouth(),
+          north = b.getNorth();
+        const west = b.getWest(),
+          east = b.getEast();
+        try {
+          const resp = await fetch("/risk-grid", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              south,
+              north,
+              west,
+              east,
+              geojson: currentGeojson,
+            }),
+          });
+          const data = await resp.json();
+          if (!data.features) return;
+
+          data.features.forEach((feature) => {
+            const key = feature.properties.grid_key;
+            if (renderedGridKeys.has(key)) return;
+            renderedGridKeys.add(key);
+            const gridLayer = L.geoJSON(feature, {
+              pane: "riskPane",
+              style: gridCellStyle,
+              onEachFeature(f, l) {
+                l.bindTooltip(buildRiskTooltip(f.properties), {
+                  permanent: false,
+                  direction: "top",
+                  offset: [0, -5],
+                  opacity: 1,
+                });
+                l.on("mouseover", () => l.openTooltip());
+                l.on("mouseout", () => l.closeTooltip());
+              },
+            }).addTo(map);
+            gridLayers.push(gridLayer);
+          });
+        } catch (e) {
+          console.error("Risk grid failed", e);
+        }
+      }
+
+      const ZONE_META = {
+        VE: {
+          label: "Extreme Risk",
+          color: "#c05621",
+          desc: "Coastal high-hazard area subject to wave action.",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        V: {
+          label: "Extreme Risk",
+          color: "#c05621",
+          desc: "Coastal high-hazard area.",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        AE: {
+          label: "High Risk",
+          color: "#e53e3e",
+          desc: "Special Flood Hazard Area (SFHA). Base flood elevations mapped.",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        A: {
+          label: "High Risk",
+          color: "#e53e3e",
+          desc: "Special Flood Hazard Area. No base flood elevation data.",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        AH: {
+          label: "High Risk",
+          color: "#e53e3e",
+          desc: "Shallow flooding (1–3 ft ponding).",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        AO: {
+          label: "High Risk",
+          color: "#e53e3e",
+          desc: "Sheet-flow flooding on sloping terrain.",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        AR: {
+          label: "High Risk",
+          color: "#e53e3e",
+          desc: "SFHA with temporary reduced risk (flood control under construction).",
+          prob: "1% annual chance (100-yr flood)",
+        },
+        A99: {
+          label: "High Risk",
+          color: "#e53e3e",
+          desc: "Area to be protected by federal flood control system under construction.",
+          prob: "1% annual chance (100-yr flood)",
+        },
+      };
+
+      function resolveZone(zone, subty) {
+        if (ZONE_META[zone]) return ZONE_META[zone];
+        if (zone === "X" && subty.includes("0.2"))
+          return {
+            label: "Moderate Risk",
+            color: "#d69e2e",
+            desc: "500-year floodplain. Outside the SFHA.",
+            prob: "0.2% annual chance (500-yr flood)",
+          };
+        return {
+          label: "Minimal Risk",
+          color: "#38a169",
+          desc: "Area of minimal flood hazard above the 500-year level.",
+          prob: "<0.2% annual chance",
+        };
+      }
+
+      function zoneStyle(feature) {
+        const zone = (feature.properties.FLD_ZONE || "").toUpperCase();
+        const subty = (feature.properties.ZONE_SUBTY || "").toUpperCase();
+        const meta = resolveZone(zone, subty);
+
+        const opacityMap = {
+          "Extreme Risk": 0.62,
+          "High Risk": 0.55,
+          "Moderate Risk": 0.45,
+          "Minimal Risk": 0.18,
+        };
+        return {
+          fillColor: meta.color,
+          fillOpacity: opacityMap[meta.label] ?? 0.4,
+          color: meta.color,
+          weight: meta.label === "Minimal Risk" ? 0.5 : 1,
+          opacity: 0.8,
+        };
+      }
+
+      function buildRiskTooltip(props) {
+        const tier = props.risk_tier;
+        const elevFt = props.elevation_ft;
+        const elevM = props.elevation_m;
+
+        const tierLabels = {
+          extreme: "Extreme Risk",
+          very_high: "Very High Risk",
+          high: "High Risk",
+          moderate_high: "Moderate-High Risk",
+          moderate: "Moderate Risk",
+          low_moderate: "Low-Moderate Risk",
+          low: "Low Risk",
+          unknown: "Unknown Risk",
+        };
+
+        const tierColors = {
+          extreme: "#6b0f1a",
+          very_high: "#c53030",
+          high: "#e53e3e",
+          moderate_high: "#dd6b20",
+          moderate: "#d69e2e",
+          low_moderate: "#68d391",
+          low: "#276749",
+          unknown: "#a0aec0",
+        };
+
+        const label = tierLabels[tier] || "Unknown Risk";
+        const color = tierColors[tier] || "#a0aec0";
+
+        return `
+        <div style="font-family:Arial,sans-serif;font-size:0.85rem;padding:8px 12px;background:white;border:1px solid #ccc;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.15);max-width:200px">
+            <div style="font-weight:700;color:${color};margin-bottom:4px">${label}</div>
+            ${elevFt !== null ? `<div>Elevation: ${elevFt} ft (${elevM} m)</div>` : "<div>No elevation data</div>"}
+        </div>`;
+      }
+
+      async function loadFloodZones() {
+        if (!map) return;
+        const b = map.getBounds();
+        const south = b.getSouth(),
+          north = b.getNorth();
+        const west = b.getWest(),
+          east = b.getEast();
+        try {
+          const resp = await fetch(
+            `/flood-zones?south=${south}&north=${north}&west=${west}&east=${east}`,
+          );
+          const data = await resp.json();
+          if (!data.features) return;
+
+          data.features.forEach((feature) => {
+            try {
+              const geom = feature.geometry;
+              const ring =
+                geom.type === "MultiPolygon"
+                  ? geom.coordinates[0][0]
+                  : geom.coordinates[0];
+              const key = `${ring[0][0].toFixed(4)}_${ring[0][1].toFixed(4)}`;
+              if (renderedFemaKeys.has(key)) return;
+              renderedFemaKeys.add(key);
+            } catch {}
+
+            const fl = L.geoJSON(feature, {
+              pane: "femaPane",
+              style: zoneStyle,
+              onEachFeature(f, l) {
+                l.bindPopup(buildPopup(f.properties), { maxWidth: 260 });
+                l.bindTooltip(buildTooltip(f.properties), {
+                  permanent: false,
+                  direction: "top",
+                  offset: [0, -5],
+                  opacity: 1,
+                });
+                l.on("mouseover", () => {
+                  l.setStyle({
+                    fillOpacity: Math.min(
+                      (zoneStyle(f).fillOpacity || 0.5) + 0.2,
+                      0.85,
+                    ),
+                  });
+                  l.openTooltip();
+                });
+                l.on("mouseout", () => {
+                  fl.resetStyle(l);
+                  l.closeTooltip();
+                });
+              },
+            }).addTo(map);
+            femaLayers.push(fl);
+          });
+        } catch (e) {
+          console.error("Flood zone fetch failed", e);
+        }
+      }
+
+      async function renderFEMA() {
+        if (!map) return;
+        const btn = document.getElementById("render-btn");
+        btn.disabled = true;
+        btn.textContent = "Rendering…";
+        map.dragging.disable();
+        map.scrollWheelZoom.disable();
+        map.touchZoom.disable();
+        document.getElementById("legend").style.display = "flex";
+        try {
+          await Promise.all([loadFloodZones(), loadRiskGrid()]);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Render Elevation Risk";
+          map.dragging.enable();
+          map.scrollWheelZoom.enable();
+          map.touchZoom.enable();
+        }
+      }
+
+      function resetFEMA() {
+        if (!map) return;
+        femaLayers.forEach((l) => map.removeLayer(l));
+        femaLayers = [];
+        gridLayers.forEach((l) => map.removeLayer(l));
+        gridLayers = [];
+        renderedFemaKeys.clear();
+        renderedGridKeys.clear();
+        document.getElementById("legend").style.display = "none";
+      }
+
+      async function searchCity() {
+        const input = document.getElementById("city-input").value.trim();
+        const label = document.getElementById("city-label");
+        const errEl = document.getElementById("search-error");
+
+        if (!input) return;
+
+        label.textContent = "Searching…";
+        errEl.style.display = "none";
+
+        const resp = await fetch(`/geocode?city=${encodeURIComponent(input)}`);
+        const data = await resp.json();
+
+        if (data.error) {
+          label.textContent = "";
+          errEl.textContent = data.error;
+          errEl.style.display = "inline";
+          return;
+        }
+
+        const short = data.name.split(",").slice(0, 3).join(",");
+        label.textContent = short;
+        errEl.style.display = "none";
+        currentBbox = data.bbox;
+        currentGeojson = data.geojson;
+
+        initMap(data.lat, data.lon, data.bbox, data.geojson);
+
+        document.getElementById("render-btn").disabled = false;
+        document.getElementById("reset-btn").disabled = false;
+        document.getElementById("elev-bar").innerHTML =
+          '<span id="elev-prompt">Click the map to query elevation</span>';
+        if (marker) {
+          map.removeLayer(marker);
+          marker = null;
+        }
+      }
+
+      async function onMapClick(e) {
+        const { lat, lng } = e.latlng;
+
+        if (marker) map.removeLayer(marker);
+        marker = L.marker([lat, lng]).addTo(map);
+
+        const bar = document.getElementById("elev-bar");
+        bar.innerHTML = '<span id="elev-prompt">Loading…</span>';
+
+        try {
+          const resp = await fetch(`/elevation?lat=${lat}&lon=${lng}`);
+          const data = await resp.json();
+
+          if (data.error) {
+            bar.innerHTML = `<span style="color:#c53030;font-size:.85rem">${data.error}</span>`;
+            return;
+          }
+
+          renderBar(bar, data);
+          const ri = riskInfo(data.elevation_ft);
+          marker
+            .bindPopup(
+              `<b>${data.elevation_ft ?? "—"} ft</b>${data.elevation_m != null ? ` (${data.elevation_m} m)` : ""}<br>${ri.label}`,
+            )
+            .openPopup();
+        } catch {
+          bar.innerHTML =
+            '<span style="color:#c53030;font-size:.85rem">Could not reach elevation API</span>';
+        }
+      }
+
+      function riskInfo(ft) {
+        if (ft === null) return { label: "Open water", cls: "water" };
+        if (ft < 0)
+          return { label: "Below sea level — extreme risk", cls: "high" };
+        if (ft < 10) return { label: "High flood risk", cls: "high" };
+        if (ft < 30) return { label: "Moderate flood risk", cls: "medium" };
+        return { label: "Low flood risk", cls: "low" };
+      }
+
+      function renderBar(bar, data) {
+        const ft = data.elevation_ft;
+        const m = data.elevation_m;
+        const ri = riskInfo(ft);
+
+        if (ft === null) {
+          bar.innerHTML = `
+                <div><div class="elev-value water">—</div>
+                <div class="elev-sub">Open water / no data</div></div>
+                <span class="risk-badge water">Open water</span>`;
+          return;
+        }
+
+        const valCls = ri.cls === "high" ? "risk" : "";
+        bar.innerHTML = `
+            <div>
+                <div class="elev-value ${valCls}">${ft} ft</div>
+                <div class="elev-sub">${m} m &nbsp;·&nbsp; ${data.latitude}, ${data.longitude}</div>
+            </div>
+            <span class="risk-badge ${ri.cls}">${ri.label}</span>`;
+      }
+
+      // Initialize map with default view
+      initMap(39.95, -75.16, null, null);
+    </script>
+  </body>
+</html>

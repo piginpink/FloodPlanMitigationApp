@@ -1,0 +1,544 @@
+<VRTDataset rasterXSize="210600" rasterYSize="86400">
+  <SRS dataAxisToSRSAxisMapping="2,1">GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AXIS["Latitude",NORTH],AXIS["Longitude",EAST],AUTHORITY["EPSG","4326"]]</SRS>
+  <GeoTransform> -1.2500013888888161e+02,  2.7777777777781459e-04,  0.0000000000000000e+00,  4.8500138888887363e+01,  0.0000000000000000e+00, -2.7777777777781459e-04</GeoTransform>
+  <VRTRasterBand dataType="Int16" band="1">
+    <NoDataValue>-32768</NoDataValue>
+    <ColorInterp>Gray</ColorInterp>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_32.5_34.5_-118.5_-117.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="7200" />
+      <DstRect xOff="23400" yOff="50400" xSize="5400" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_32.5_34.5_-120.5_-118.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="16200" yOff="50400" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_32.5_34.5_-122.5_-120.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="9000" yOff="50400" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_34.5_36.5_-118.5_-117.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="7200" />
+      <DstRect xOff="23400" yOff="43200" xSize="5400" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_34.5_36.5_-120.5_-118.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="16200" yOff="43200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_34.5_36.5_-122.5_-120.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="9000" yOff="43200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_34.5_36.5_-124.5_-122.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="1800" yOff="43200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_36.5_38.5_-118.5_-117.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="7200" />
+      <DstRect xOff="23400" yOff="36000" xSize="5400" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_36.5_38.5_-120.5_-118.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="16200" yOff="36000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_36.5_38.5_-122.5_-120.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="9000" yOff="36000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_36.5_38.5_-124.5_-122.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="1800" yOff="36000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_38.5_40.5_-118.5_-117.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="7200" />
+      <DstRect xOff="23400" yOff="28800" xSize="5400" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_38.5_40.5_-120.5_-118.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="16200" yOff="28800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_38.5_40.5_-122.5_-120.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="9000" yOff="28800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_38.5_40.5_-124.5_-122.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="1800" yOff="28800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_40.5_42.0_-118.5_-117.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="5400" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="5400" />
+      <DstRect xOff="23400" yOff="23400" xSize="5400" ySize="5400" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_40.5_42.0_-120.5_-118.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="5400" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="5400" />
+      <DstRect xOff="16200" yOff="23400" xSize="7200" ySize="5400" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_40.5_42.0_-122.5_-120.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="5400" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="5400" />
+      <DstRect xOff="9000" yOff="23400" xSize="7200" ySize="5400" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">california_40.5_42.0_-124.5_-122.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="5400" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="5400" />
+      <DstRect xOff="1800" yOff="23400" xSize="7200" ySize="5400" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">central_gulf_28.5_30.5_-89.5_-87.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="127800" yOff="64800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">central_gulf_28.5_30.5_-91.5_-89.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="120600" yOff="64800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">central_gulf_28.5_30.5_-93.5_-91.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="113400" yOff="64800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_24.5_26.5_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="156600" yOff="79200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_24.5_26.5_-83.5_-81.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="149400" yOff="79200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_26.5_28.5_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="156600" yOff="72000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_26.5_28.5_-83.5_-81.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="149400" yOff="72000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_28.5_30.5_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="156600" yOff="64800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_28.5_30.5_-83.5_-81.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="149400" yOff="64800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_30.5_31.0_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="1800" />
+      <DstRect xOff="156600" yOff="63000" xSize="7200" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">florida_30.5_31.0_-83.5_-81.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="1800" />
+      <DstRect xOff="149400" yOff="63000" xSize="7200" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">mid_atlantic_36.5_38.5_-74.5_-73.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="7200" />
+      <DstRect xOff="181800" yOff="36000" xSize="3600" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">mid_atlantic_36.5_38.5_-76.5_-74.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="174600" yOff="36000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">mid_atlantic_38.5_40.5_-74.5_-73.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="7200" />
+      <DstRect xOff="181800" yOff="28800" xSize="3600" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">mid_atlantic_38.5_40.5_-76.5_-74.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="174600" yOff="28800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">mid_atlantic_40.5_41.5_-74.5_-73.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="3600" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="3600" />
+      <DstRect xOff="181800" yOff="25200" xSize="3600" ySize="3600" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">mid_atlantic_40.5_41.5_-76.5_-74.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="3600" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="3600" />
+      <DstRect xOff="174600" yOff="25200" xSize="7200" ySize="3600" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_41.0_43.0_-68.0_-66.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="7200" />
+      <DstRect xOff="205200" yOff="19800" xSize="5400" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_41.0_43.0_-70.0_-68.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="198000" yOff="19800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_41.0_43.0_-72.0_-70.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="190800" yOff="19800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_43.0_45.0_-68.0_-66.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="7200" />
+      <DstRect xOff="205200" yOff="12600" xSize="5400" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_43.0_45.0_-70.0_-68.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="198000" yOff="12600" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_43.0_45.0_-72.0_-70.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="190800" yOff="12600" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_45.0_45.5_-68.0_-66.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="5400" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="5400" ySize="1800" />
+      <DstRect xOff="205200" yOff="10800" xSize="5400" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_45.0_45.5_-70.0_-68.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="1800" />
+      <DstRect xOff="198000" yOff="10800" xSize="7200" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">northeast_45.0_45.5_-72.0_-70.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="1800" />
+      <DstRect xOff="190800" yOff="10800" xSize="7200" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_42.0_44.0_-123.0_-122.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="7200" />
+      <DstRect xOff="7200" yOff="16200" xSize="3600" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_42.0_44.0_-125.0_-123.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="0" yOff="16200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_44.0_46.0_-123.0_-122.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="7200" />
+      <DstRect xOff="7200" yOff="9000" xSize="3600" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_44.0_46.0_-125.0_-123.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="0" yOff="9000" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_46.0_48.0_-123.0_-122.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="7200" />
+      <DstRect xOff="7200" yOff="1800" xSize="3600" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_46.0_48.0_-125.0_-123.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="0" yOff="1800" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_48.0_48.5_-123.0_-122.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="3600" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="3600" ySize="1800" />
+      <DstRect xOff="7200" yOff="0" xSize="3600" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">pacific_nw_48.0_48.5_-125.0_-123.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="1800" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="1800" />
+      <DstRect xOff="0" yOff="0" xSize="7200" ySize="1800" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_30.5_32.5_-79.5_-77.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="163800" yOff="57600" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_30.5_32.5_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="156600" yOff="57600" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_32.5_34.5_-77.5_-75.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="171000" yOff="50400" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_32.5_34.5_-79.5_-77.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="163800" yOff="50400" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_32.5_34.5_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="156600" yOff="50400" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_34.5_36.5_-75.5_-75.0.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="1800" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="1800" ySize="7200" />
+      <DstRect xOff="178200" yOff="43200" xSize="1800" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_34.5_36.5_-77.5_-75.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="171000" yOff="43200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_34.5_36.5_-79.5_-77.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="163800" yOff="43200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">se_atlantic_34.5_36.5_-81.5_-79.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="156600" yOff="43200" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">texas_gulf_25.8_27.8_-97.5_-95.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="99000" yOff="74520" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">texas_gulf_27.8_29.8_-95.5_-93.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="106200" yOff="67320" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">texas_gulf_27.8_29.8_-97.5_-95.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="7200" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="7200" />
+      <DstRect xOff="99000" yOff="67320" xSize="7200" ySize="7200" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">texas_gulf_29.8_30.5_-95.5_-93.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="2520" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="2520" />
+      <DstRect xOff="106200" yOff="64800" xSize="7200" ySize="2520" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">texas_gulf_29.8_30.5_-97.5_-95.5.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="7200" RasterYSize="2520" DataType="Int16" BlockXSize="256" BlockYSize="256" />
+      <SrcRect xOff="0" yOff="0" xSize="7200" ySize="2520" />
+      <DstRect xOff="99000" yOff="64800" xSize="7200" ySize="2520" />
+      <NODATA>-32768</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>
