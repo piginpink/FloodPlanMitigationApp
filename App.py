@@ -8,7 +8,7 @@ from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__)
 
-# Point this to your new Virtual Raster
+# Point this to new Virtual Raster
 VRT_PATH = "elevation_data/merged.vrt"
 
 @app.route("/")
@@ -55,7 +55,7 @@ def flood_zones():
 
     try:
         resp = http.get(
-            "https://hazards.fema.gov/gis/nfhl/rest/services/public/NFHL/MapServer/28/query",
+            "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query",
             params={
                 "geometry":          f"{west},{south},{east},{north}",
                 "geometryType":      "esriGeometryEnvelope",
@@ -109,14 +109,13 @@ def get_local_elevations(points):
             valid_points = []
             valid_indices = []
             
-            # Filter out coordinates that are outside our downloaded bounding boxes
+            # Filter out coordinates that are outside downloaded bounding boxes
             for i, (lat, lon) in enumerate(points):
                 if bounds.left <= lon <= bounds.right and bounds.bottom <= lat <= bounds.top:
                     valid_points.append((lon, lat))
                     valid_indices.append(i)
             
             if valid_points:
-                # rasterio.sample takes an iterable of (lon, lat)
                 for idx, val in zip(valid_indices, src.sample(valid_points)):
                     elev = val[0]
                     # -32768 is the standard 'NoData' value for SRTM
@@ -141,7 +140,7 @@ def refine_hydraulic_connectivity(features):
     }
     weight_to_tier = {v: k for k, v in tier_weights.items()}
 
-    # 1. Build the grid dictionary for O(1) coordinate lookups
+    # build the grid dictionary for coordinate lookups
     grid = {}
     for f in features:
         parts = f['properties']['grid_key'].split('_')
@@ -150,7 +149,7 @@ def refine_hydraulic_connectivity(features):
             r, c = int(parts[1]), int(parts[2])
             grid[(r, c)] = f
 
-    # 2. Identify "Ocean Sources" (any tile that is Extreme or Very High risk)
+    # identify "Ocean Sources" (aka. any tile that is Extreme or Very High risk)
     reachable_risk = {coord: 0 for coord in grid}
     queue = collections.deque()
 
@@ -161,7 +160,7 @@ def refine_hydraulic_connectivity(features):
             reachable_risk[coord] = w
             queue.append(coord)
 
-    # 3. Propagate Risk (Breadth-First Search)
+    # Propagate Risk (Breadth-First Search)
     while queue:
         curr_r, curr_c = queue.popleft()
         curr_w = reachable_risk[(curr_r, curr_c)]
@@ -170,17 +169,15 @@ def refine_hydraulic_connectivity(features):
             neighbor_coord = (curr_r + dr, curr_c + dc)
             if neighbor_coord in grid:
                 feat = grid[neighbor_coord]
-                # The 'potential' risk this tile faces based purely on its own elevation
                 intrinsic_w = tier_weights.get(feat['properties']['risk_tier'], 0)
                 
-                # Actual risk is bottlenecked by the highest terrain the water had to cross
                 effective_w = min(curr_w, intrinsic_w)
 
                 if effective_w > reachable_risk[neighbor_coord]:
                     reachable_risk[neighbor_coord] = effective_w
                     queue.append(neighbor_coord)
 
-    # 4. Apply the refined risk back to the features
+    # Apply the refined risk back to the features
     for coord, feat in grid.items():
         new_w = reachable_risk[coord]
         
@@ -207,7 +204,7 @@ def risk_grid():
     geojson = body.get("geojson")
 
     TILE_M     = 150 * 0.3048                              
-    MAX_TILES  = 15000  # Maxed out for broad hydraulic context and browser limits                                  
+    MAX_TILES  = 15000                             
     
     lat_step   = TILE_M / 111_320.0
     ref_lat    = round((south + north) / 2) 
@@ -237,7 +234,7 @@ def risk_grid():
     points_to_fetch = points_to_fetch[:MAX_TILES]
     coords_only = [(lat, lon) for lat, lon, _ in points_to_fetch]
     
-    # One massive, instant query to the local hard drive
+    # instant query to the local hard drive
     elevations = get_local_elevations(coords_only)
 
     def tier(elev):
@@ -273,17 +270,14 @@ def risk_grid():
         }
         new_features.append(feature)
         
-        # Only cache valid data, storing the raw, un-filtered elevation risk.
         if elev is not None:
             ELEVATION_CACHE[key] = feature
 
     # Combine cached and newly fetched tiles
     all_features = cached_features + new_features
     
-    # Deepcopy to ensure our hydraulic BFS doesn't permanently overwrite the raw elevation cache
     working_features = copy.deepcopy(all_features)
     
-    # Apply the hydraulic path-to-ocean connectivity filter
     processed_features = refine_hydraulic_connectivity(working_features)
 
     return jsonify({"type": "FeatureCollection", "features": processed_features})

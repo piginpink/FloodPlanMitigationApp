@@ -8,239 +8,182 @@
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     />
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      body {
-        font-family: Arial, sans-serif;
-        background: #edf2f7;
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-      }
-
-      header {
-        background: #1a365d;
-        color: white;
-        padding: 14px 28px;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-      }
-      header h1 {
-        font-size: 1.1rem;
-      }
-
-      .fema-btn {
-        padding: 8px 16px;
-        border: none;
-        border-radius: 6px;
-        font-size: 0.85rem;
-        cursor: pointer;
-        font-weight: 600;
-        transition:
-          background 0.15s,
-          opacity 0.15s;
-      }
-      .fema-btn:disabled {
-        opacity: 0.4;
-        cursor: not-allowed;
-      }
-      #render-btn {
-        background: #2b6cb0;
-        color: white;
-        margin-left: auto;
-      }
-      #render-btn:hover:not(:disabled) {
-        background: #2c5282;
-      }
-      #reset-btn {
-        background: #e2e8f0;
-        color: #4a5568;
-      }
-      #reset-btn:hover:not(:disabled) {
-        background: #cbd5e0;
-      }
-
-      .search-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 28px;
-        background: white;
-        border-bottom: 1px solid #e2e8f0;
-      }
-      #city-input {
-        flex: 1;
-        max-width: 400px;
-        padding: 9px 14px;
-        border: 1px solid #cbd5e0;
-        border-radius: 6px;
-        font-size: 0.95rem;
-        outline: none;
-      }
-      #city-input:focus {
-        border-color: #4299e1;
-      }
-      #search-btn {
-        padding: 9px 20px;
-        background: #2b6cb0;
-        color: white;
-        border: none;
-        border-radius: 6px;
-        font-size: 0.95rem;
-        cursor: pointer;
-      }
-      #search-btn:hover {
-        background: #2c5282;
-      }
-      #city-label {
-        font-size: 0.82rem;
-        color: #718096;
-      }
-      #search-error {
-        font-size: 0.82rem;
-        color: #c53030;
-        display: none;
-      }
-
-      #map-wrap {
-        margin: 18px 28px 0;
-        background: white;
-        border-radius: 10px;
-        overflow: hidden;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      }
-      #map {
-        height: 520px;
-        width: 100%;
-      }
-
-      #map-placeholder {
-        height: 520px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        color: #a0aec0;
-        gap: 8px;
-        background: #f7fafc;
-      }
-      #map-placeholder svg {
-        opacity: 0.35;
-      }
-      #map-placeholder p {
-        font-size: 0.95rem;
-      }
-
-      #elev-bar {
-        margin: 0 28px;
-        background: white;
-        border-radius: 0 0 10px 10px;
-        border-top: 1px solid #e2e8f0;
-        padding: 12px 18px;
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        min-height: 56px;
-      }
-      #elev-prompt {
-        font-size: 0.8rem;
-        color: #a0aec0;
-      }
-      .elev-value {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #2b6cb0;
-        line-height: 1;
-      }
-      .elev-value.risk {
-        color: #c53030;
-      }
-      .elev-value.water {
-        color: #718096;
-      }
-      .elev-sub {
-        font-size: 0.78rem;
-        color: #718096;
-        margin-top: 2px;
-      }
-      .risk-badge {
-        margin-left: auto;
-        font-size: 0.75rem;
-        font-weight: 700;
-        padding: 4px 12px;
-        border-radius: 20px;
-      }
-      .risk-badge.high {
-        background: #fed7d7;
-        color: #9b2c2c;
-      }
-      .risk-badge.medium {
-        background: #fefcbf;
-        color: #744210;
-      }
-      .risk-badge.low {
-        background: #c6f6d5;
-        color: #22543d;
-      }
-      .risk-badge.water {
-        background: #bee3f8;
-        color: #2c5282;
-      }
-
-      #legend {
-        display: none;
-        margin: 10px 28px 18px;
-        background: white;
-        border-radius: 8px;
-        padding: 10px 18px;
-        align-items: center;
-        gap: 20px;
-        font-size: 0.78rem;
-        color: #4a5568;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-      }
-      #legend strong {
-        color: #2d3748;
-      }
-      .leg-item {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .leg-swatch {
-        width: 14px;
-        height: 14px;
-        border-radius: 2px;
-        border: 1px solid rgba(0, 0, 0, 0.15);
-      }
-    </style>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
   </head>
   <body>
+    <!-- instruction overlay -->
+    <div id="modal-overlay">
+      <div id="modal-box">
+        <button id="modal-x" onclick="closeModal()" aria-label="Close">
+          &times;
+        </button>
+        <h2>Welcome to the Flood Mitigation Tool</h2>
+        <p class="modal-subtitle">
+          Coastal flooding is one of the fastest-growing climate risks in the
+          United States. Rising sea levels, storm surges, and heavy rainfall
+          regularly inundate low-lying communities, threatening lives and
+          infrastructure. This tool lets you explore flood risk for coastal U.S.
+          cities using two complementary methods.
+        </p>
+
+        <div class="modal-method-row">
+          <div class="modal-method">
+            <div class="modal-method-label" style="color: #2b6cb0">
+              Risk by FEMA
+            </div>
+            <p>
+              Draws flood zone polygons directly from FEMA's National Flood
+              Hazard Layer (NFHL). Zones like AE and VE mark areas with higher
+              risk. Zone X marks lower-risk areas. Click any zone on the map for
+              a full description. Best used when zoomed in to a neighborhood.
+            </p>
+          </div>
+          <div class="modal-method">
+            <div class="modal-method-label" style="color: #276749">
+              Risk by Elevation
+            </div>
+            <p>
+              Calculates flood risk from elevation data. Because it covers the
+              entire landscape, not just pre-mapped zones, it gives broader
+              context. Click
+              <strong>Risk by Elevation</strong> multiple times as you pan to
+              fill in new areas. Use <strong>Hide / Show Elevation</strong> to
+              toggle the layer without clearing it.
+            </p>
+          </div>
+        </div>
+
+        <ol>
+          <li>
+            Type a coastal city name in the search bar and select it from the
+            dropdown.
+          </li>
+          <li>Zoom in toward the coastline.</li>
+          <li>
+            Click <strong>Risk by FEMA</strong> for official flood zone
+            boundaries, or <strong>Risk by Elevation</strong> for terrain-based
+            risk tiles — or use both together.
+          </li>
+          <li>
+            Pan to a new area and click <strong>Risk by Elevation</strong> again
+            to render more tiles.
+          </li>
+          <li>
+            Click anywhere on the map to query the exact elevation and risk
+            level at that point.
+          </li>
+          <li>
+            Use <strong>Reset</strong> to clear all overlays and start fresh.
+          </li>
+        </ol>
+        <button id="modal-close-btn" onclick="closeModal()">Get Started</button>
+      </div>
+    </div>
+
     <header>
       <h1>Flood Mitigation Tool</h1>
-      <button id="render-btn" class="fema-btn" onclick="renderFEMA()" disabled>
-        Render Elevation Risk
+      <label class="toggle-label">
+        <span class="btn-group-label">Risk by FEMA</span>
+        <span class="toggle-switch">
+          <input
+            type="checkbox"
+            id="fema-toggle"
+            onchange="onFEMAToggle()"
+            disabled
+          />
+          <span class="toggle-slider"></span>
+        </span>
+      </label>
+      <button
+        id="elev-btn"
+        class="fema-btn"
+        onclick="renderElevationGrid()"
+        disabled
+      >
+        Risk by Elevation
+      </button>
+      <button
+        id="elev-toggle-btn"
+        class="fema-btn"
+        onclick="toggleElevationVisibility()"
+        disabled
+      >
+        Hide Elevation
       </button>
       <button id="reset-btn" class="fema-btn" onclick="resetFEMA()" disabled>
-        Reset FEMA Regions
+        Reset
       </button>
     </header>
+
+    <datalist id="city-options">
+      <!-- California -->
+      <option value="Los Angeles, CA"></option>
+      <option value="San Diego, CA"></option>
+      <option value="Santa Barbara, CA"></option>
+      <option value="Santa Cruz, CA"></option>
+      <option value="San Francisco, CA"></option>
+      <option value="Oakland, CA"></option>
+      <option value="Sacramento, CA"></option>
+      <option value="Eureka, CA"></option>
+      <!-- Florida -->
+      <option value="Miami, FL"></option>
+      <option value="Fort Lauderdale, FL"></option>
+      <option value="Tampa, FL"></option>
+      <option value="St. Petersburg, FL"></option>
+      <option value="Jacksonville, FL"></option>
+      <option value="Key West, FL"></option>
+      <!-- Central Gulf -->
+      <option value="New Orleans, LA"></option>
+      <option value="Biloxi, MS"></option>
+      <option value="Mobile, AL"></option>
+      <option value="Baton Rouge, LA"></option>
+      <!-- Texas Gulf -->
+      <option value="Corpus Christi, TX"></option>
+      <option value="Houston, TX"></option>
+      <option value="Galveston, TX"></option>
+      <option value="Brownsville, TX"></option>
+      <!-- Southeast Atlantic -->
+      <option value="Charleston, SC"></option>
+      <option value="Savannah, GA"></option>
+      <option value="Myrtle Beach, SC"></option>
+      <option value="Wilmington, NC"></option>
+      <!-- Mid-Atlantic -->
+      <option value="Norfolk, VA"></option>
+      <option value="Virginia Beach, VA"></option>
+      <option value="Baltimore, MD"></option>
+      <option value="Washington, DC"></option>
+      <option value="Philadelphia, PA"></option>
+      <option value="Newark, NJ"></option>
+      <!-- Northeast -->
+      <option value="New York City, NY"></option>
+      <option value="Boston, MA"></option>
+      <option value="Providence, RI"></option>
+      <option value="Portland, ME"></option>
+      <!-- Pacific Northwest -->
+      <option value="Portland, OR"></option>
+      <option value="Seattle, WA"></option>
+      <option value="Eugene, OR"></option>
+      <option value="Olympia, WA"></option>
+    </datalist>
 
     <div class="search-row">
       <input
         id="city-input"
         type="text"
-        placeholder="Enter a city (e.g. Philadelphia, PA)"
+        list="city-options"
+        placeholder="Select or type a city…"
         onkeydown="if (event.key === 'Enter') searchCity();"
+        oninput="validateCityInput()"
       />
       <button id="search-btn" onclick="searchCity()">Search</button>
       <span id="city-label"></span>
       <span id="search-error"></span>
+      <button id="info-btn" onclick="openModal()" title="How to use this tool">
+        i
+      </button>
     </div>
 
     <div id="map-wrap">
@@ -270,26 +213,73 @@
 
     <div id="legend">
       <strong>FEMA Flood Zones:</strong>
-      <div class="leg-item">
+      <div
+        class="leg-item leg-clickable"
+        onclick="toggleLegendPopout(this)"
+        data-zone="ae"
+      >
         <div class="leg-swatch" style="background: #e53e3e"></div>
         Zone AE / A
+        <span class="leg-caret">▾</span>
+        <div class="leg-popout">
+          <strong>High Risk - Zone AE / A</strong>
+          Special Flood Hazard Area (SFHA) with a 1% annual chance of flooding
+          (the "100-year flood"). Zone AE has mapped Base Flood Elevations; Zone
+          A does not. Properties here are typically required to carry flood
+          insurance.
+        </div>
       </div>
-      <div class="leg-item">
+      <div
+        class="leg-item leg-clickable"
+        onclick="toggleLegendPopout(this)"
+        data-zone="ve"
+      >
         <div class="leg-swatch" style="background: #c05621"></div>
         Zone VE / V
+        <span class="leg-caret">▾</span>
+        <div class="leg-popout">
+          <strong>Extreme Risk - Zone VE / V</strong>
+          Coastal high-hazard area subject to wave action in addition to
+          flooding. Has the highest flood risk of any FEMA zone. Zone VE has
+          mapped Base Flood Elevations; Zone V does not. Strict building
+          standards apply.
+        </div>
       </div>
-      <div class="leg-item">
+      <div
+        class="leg-item leg-clickable"
+        onclick="toggleLegendPopout(this)"
+        data-zone="xs"
+      >
         <div class="leg-swatch" style="background: #d69e2e"></div>
         Zone X (shaded)
+        <span class="leg-caret">▾</span>
+        <div class="leg-popout">
+          <strong>Moderate Risk - Zone X (shaded)</strong>
+          The 500-year floodplain - areas with a 0.2% annual chance of flooding.
+          Outside the SFHA but still at moderate risk. Flood insurance is not
+          federally required but is recommended.
+        </div>
       </div>
-      <div class="leg-item">
+      <div
+        class="leg-item leg-clickable"
+        onclick="toggleLegendPopout(this)"
+        data-zone="x"
+      >
         <div class="leg-swatch" style="background: #68d391; opacity: 0.5"></div>
         Zone X
+        <span class="leg-caret">▾</span>
+        <div class="leg-popout">
+          <strong>Minimal Risk - Zone X</strong>
+          Areas above the 500-year flood level with minimal flood hazard.
+          Outside the SFHA. Flood insurance is not required, and flood events
+          are rare - though no area is entirely risk-free.
+        </div>
       </div>
     </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+      // Global state: map instance, active layers, and current city boundary
       let map = null;
       let femaLayers = [];
       let gridLayers = [];
@@ -301,6 +291,7 @@
       let renderedFemaKeys = new Set();
       let renderedGridKeys = new Set();
 
+      // Initialize or re-initialize the Leaflet map for a new city
       function initMap(lat, lon, bbox, geojson) {
         const wrap = document.getElementById("map-wrap");
         if (!map) {
@@ -401,6 +392,7 @@
         }
       }
 
+      // Color and opacity for each elevation-based risk tier
       const RISK_STYLE = {
         extreme: { fill: "#6b0f1a", opacity: 0.7 },
         very_high: { fill: "#c53030", opacity: 0.62 },
@@ -423,6 +415,7 @@
         };
       }
 
+      // Fetch elevation risk tiles from the backend for the current map viewport
       async function loadRiskGrid() {
         if (!map) return;
         const b = map.getBounds();
@@ -470,6 +463,7 @@
         }
       }
 
+      // FEMA flood zone definitions: label, color, description, and flood probability
       const ZONE_META = {
         VE: {
           label: "Extreme Risk",
@@ -595,13 +589,78 @@
         </div>`;
       }
 
+      // Click popup: full zone description, flood probability, and BFE if available
+      function buildPopup(props) {
+        const zone = (props.FLD_ZONE || "").toUpperCase();
+        const subty = (props.ZONE_SUBTY || "").toUpperCase();
+        const meta = resolveZone(zone, subty);
+        const bfe =
+          props.STATIC_BFE != null && props.STATIC_BFE > -9000
+            ? `<div style="margin-top:5px;font-size:0.8rem;color:#4a5568">Base Flood Elevation: <strong>${props.STATIC_BFE} ft</strong></div>`
+            : "";
+        const depth =
+          props.DEPTH != null && props.DEPTH > -9000
+            ? `<div style="font-size:0.8rem;color:#4a5568">Flood Depth: <strong>${props.DEPTH} ft</strong></div>`
+            : "";
+        return `<div style="font-family:Arial,sans-serif;padding:4px 2px;min-width:180px">
+          <div style="font-weight:700;font-size:0.95rem;color:${meta.color};margin-bottom:4px">${meta.label}</div>
+          <div style="font-size:0.82rem;font-weight:600;color:#2d3748;margin-bottom:3px">Zone ${zone || "—"}${subty ? " &mdash; " + subty : ""}</div>
+          <div style="font-size:0.8rem;color:#4a5568;margin-bottom:4px">${meta.desc}</div>
+          <div style="font-size:0.78rem;color:#718096">Flood probability: ${meta.prob}</div>
+          ${bfe}${depth}
+        </div>`;
+      }
+
+      // Point-in-polygon check (ray casting) — mirrors the Python _in_geojson on the backend
+      function pointInRing(lon, lat, ring) {
+        let inside = false,
+          j = ring.length - 1;
+        for (let i = 0; i < ring.length; i++) {
+          const [xi, yi] = ring[i],
+            [xj, yj] = ring[j];
+          if (
+            yi > lat !== yj > lat &&
+            lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi
+          )
+            inside = !inside;
+          j = i;
+        }
+        return inside;
+      }
+      function pointInCityGeojson(lon, lat, geojson) {
+        if (!geojson) return true;
+        if (geojson.type === "Polygon")
+          return pointInRing(lon, lat, geojson.coordinates[0]);
+        if (geojson.type === "MultiPolygon")
+          return geojson.coordinates.some((p) => pointInRing(lon, lat, p[0]));
+        return true;
+      }
+      // Compute the centroid of a GeoJSON polygon ring
+      function ringCentroid(ring) {
+        const lon = ring.reduce((s, c) => s + c[0], 0) / ring.length;
+        const lat = ring.reduce((s, c) => s + c[1], 0) / ring.length;
+        return [lon, lat];
+      }
+
+      // Fetch FEMA NFHL flood zone polygons from the backend for the current viewport
       async function loadFloodZones() {
         if (!map) return;
         const b = map.getBounds();
-        const south = b.getSouth(),
+
+        // Clamp the query to the city bounding box so we never request outside it
+        let south = b.getSouth(),
           north = b.getNorth();
-        const west = b.getWest(),
+        let west = b.getWest(),
           east = b.getEast();
+        if (currentBbox) {
+          const [cSouth, cNorth, cWest, cEast] = currentBbox.map(Number);
+          south = Math.max(south, cSouth);
+          north = Math.min(north, cNorth);
+          west = Math.max(west, cWest);
+          east = Math.min(east, cEast);
+          if (south >= north || west >= east) return;
+        }
+
         try {
           const resp = await fetch(
             `/flood-zones?south=${south}&north=${north}&west=${west}&east=${east}`,
@@ -616,6 +675,11 @@
                 geom.type === "MultiPolygon"
                   ? geom.coordinates[0][0]
                   : geom.coordinates[0];
+
+              // Skip features whose centroid falls outside the city boundary
+              const [cLon, cLat] = ringCentroid(ring);
+              if (!pointInCityGeojson(cLon, cLat, currentGeojson)) return;
+
               const key = `${ring[0][0].toFixed(4)}_${ring[0][1].toFixed(4)}`;
               if (renderedFemaKeys.has(key)) return;
               renderedFemaKeys.add(key);
@@ -626,12 +690,6 @@
               style: zoneStyle,
               onEachFeature(f, l) {
                 l.bindPopup(buildPopup(f.properties), { maxWidth: 260 });
-                l.bindTooltip(buildTooltip(f.properties), {
-                  permanent: false,
-                  direction: "top",
-                  offset: [0, -5],
-                  opacity: 1,
-                });
                 l.on("mouseover", () => {
                   l.setStyle({
                     fillOpacity: Math.min(
@@ -639,11 +697,9 @@
                       0.85,
                     ),
                   });
-                  l.openTooltip();
                 });
                 l.on("mouseout", () => {
                   fl.resetStyle(l);
-                  l.closeTooltip();
                 });
               },
             }).addTo(map);
@@ -654,26 +710,131 @@
         }
       }
 
-      async function renderFEMA() {
-        if (!map) return;
-        const btn = document.getElementById("render-btn");
-        btn.disabled = true;
-        btn.textContent = "Rendering…";
-        map.dragging.disable();
-        map.scrollWheelZoom.disable();
-        map.touchZoom.disable();
-        document.getElementById("legend").style.display = "flex";
-        try {
-          await Promise.all([loadFloodZones(), loadRiskGrid()]);
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "Render Elevation Risk";
+      // Locks map interaction while a render is in progress
+      function setRendering(rendering) {
+        if (rendering) {
+          map.dragging.disable();
+          map.scrollWheelZoom.disable();
+          map.touchZoom.disable();
+        } else {
           map.dragging.enable();
           map.scrollWheelZoom.enable();
           map.touchZoom.enable();
         }
       }
 
+      let femaVisible = false;
+
+      function setFEMAButtonState(on) {
+        const toggle = document.getElementById("fema-toggle");
+        if (toggle) toggle.checked = on;
+      }
+
+      async function onFEMAToggle() {
+        const toggle = document.getElementById("fema-toggle");
+        if (toggle.checked) {
+          await setFEMAOn();
+        } else {
+          setFEMAOff();
+        }
+      }
+
+      function setFEMAOff() {
+        if (!map || !femaVisible) return;
+        femaLayers.forEach((l) => l.remove());
+        femaVisible = false;
+        setFEMAButtonState(false);
+        const anyVisible = gridLayers.some((l) => map.hasLayer(l));
+        if (!anyVisible)
+          document.getElementById("legend").style.display = "none";
+      }
+
+      async function setFEMAOn() {
+        if (!map) return;
+        if (femaVisible) return;
+
+        if (femaLayers.length > 0) {
+          femaLayers.forEach((l) => l.addTo(map));
+          femaVisible = true;
+          setFEMAButtonState(true);
+          document.getElementById("legend").style.display = "flex";
+          return;
+        }
+
+        const toggle = document.getElementById("fema-toggle");
+        toggle.disabled = true;
+        setRendering(true);
+        document.getElementById("legend").style.display = "flex";
+        try {
+          await loadFloodZones();
+          femaVisible = true;
+          setFEMAButtonState(true);
+        } finally {
+          toggle.disabled = false;
+          setRendering(false);
+        }
+      }
+
+      // "Risk by Elevation" button — loads elevation-based risk grid for the current viewport
+      let elevVisible = true;
+
+      // "Risk by Elevation" button — additively renders elevation tiles for the current viewport
+      async function renderElevationGrid() {
+        if (!map) return;
+        const btn = document.getElementById("elev-btn");
+        btn.disabled = true;
+        btn.textContent = "Loading…";
+        setRendering(true);
+        // If layers were hidden, make them visible again before adding more
+        if (!elevVisible) {
+          gridLayers.forEach((l) => l.addTo(map));
+          elevVisible = true;
+          document.getElementById("elev-toggle-btn").textContent =
+            "Hide Elevation";
+        }
+        try {
+          await loadRiskGrid();
+          document.getElementById("elev-toggle-btn").disabled = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Risk by Elevation";
+          setRendering(false);
+        }
+      }
+
+      // Separate toggle to show/hide already-rendered elevation tiles without clearing them
+      function toggleElevationVisibility() {
+        const toggleBtn = document.getElementById("elev-toggle-btn");
+        if (elevVisible) {
+          gridLayers.forEach((l) => l.remove());
+          elevVisible = false;
+          toggleBtn.textContent = "Show Elevation";
+          toggleBtn.classList.add("btn-active-elev");
+        } else {
+          gridLayers.forEach((l) => l.addTo(map));
+          elevVisible = true;
+          toggleBtn.textContent = "Hide Elevation";
+          toggleBtn.classList.remove("btn-active-elev");
+        }
+      }
+
+      // Toggle legend popout open/closed; closes any other open popout first
+      function toggleLegendPopout(el) {
+        const isOpen = el.classList.contains("open");
+        document
+          .querySelectorAll(".leg-clickable.open")
+          .forEach((e) => e.classList.remove("open"));
+        if (!isOpen) el.classList.add("open");
+      }
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".leg-clickable")) {
+          document
+            .querySelectorAll(".leg-clickable.open")
+            .forEach((e) => e.classList.remove("open"));
+        }
+      });
+
+      // Remove all rendered overlays and reset deduplication sets
       function resetFEMA() {
         if (!map) return;
         femaLayers.forEach((l) => map.removeLayer(l));
@@ -682,15 +843,109 @@
         gridLayers = [];
         renderedFemaKeys.clear();
         renderedGridKeys.clear();
+        femaVisible = false;
+        elevVisible = true;
+        setFEMAButtonState(false);
+        const toggleBtn = document.getElementById("elev-toggle-btn");
+        toggleBtn.textContent = "Hide Elevation";
+        toggleBtn.classList.remove("btn-active-elev");
+        toggleBtn.disabled = true;
         document.getElementById("legend").style.display = "none";
       }
 
+      // Instructions modal — open/close handlers and click-outside-to-dismiss
+      function openModal() {
+        document.getElementById("modal-overlay").classList.remove("hidden");
+      }
+      function closeModal() {
+        document.getElementById("modal-overlay").classList.add("hidden");
+      }
+      document
+        .getElementById("modal-overlay")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+
+      // Cities with downloaded elevation tiles
+      const ALLOWED_CITIES = [
+        "Los Angeles, CA",
+        "San Diego, CA",
+        "Santa Barbara, CA",
+        "Santa Cruz, CA",
+        "San Francisco, CA",
+        "Oakland, CA",
+        "Sacramento, CA",
+        "Eureka, CA",
+        "Miami, FL",
+        "Fort Lauderdale, FL",
+        "Tampa, FL",
+        "St. Petersburg, FL",
+        "Jacksonville, FL",
+        "Key West, FL",
+        "New Orleans, LA",
+        "Biloxi, MS",
+        "Mobile, AL",
+        "Baton Rouge, LA",
+        "Corpus Christi, TX",
+        "Houston, TX",
+        "Galveston, TX",
+        "Brownsville, TX",
+        "Charleston, SC",
+        "Savannah, GA",
+        "Myrtle Beach, SC",
+        "Wilmington, NC",
+        "Norfolk, VA",
+        "Virginia Beach, VA",
+        "Baltimore, MD",
+        "Washington, DC",
+        "Philadelphia, PA",
+        "Newark, NJ",
+        "New York City, NY",
+        "Boston, MA",
+        "Providence, RI",
+        "Portland, ME",
+        "Portland, OR",
+        "Seattle, WA",
+        "Eugene, OR",
+        "Olympia, WA",
+      ];
+
+      // Live input validation — highlights the field red and disables Search for unlisted cities
+      function validateCityInput() {
+        const val = document.getElementById("city-input").value.trim();
+        const errEl = document.getElementById("search-error");
+        const btn = document.getElementById("search-btn");
+        const isValid = ALLOWED_CITIES.some(
+          (c) => c.toLowerCase() === val.toLowerCase(),
+        );
+        document
+          .getElementById("city-input")
+          .classList.toggle("invalid", val.length > 0 && !isValid);
+        btn.disabled = val.length > 0 && !isValid;
+        if (val.length > 0 && !isValid) {
+          errEl.textContent = "Please select a city from the list.";
+          errEl.style.display = "inline";
+        } else {
+          errEl.style.display = "none";
+        }
+      }
+
+      // Geocode the selected city and initialize the map centered on it
       async function searchCity() {
         const input = document.getElementById("city-input").value.trim();
         const label = document.getElementById("city-label");
         const errEl = document.getElementById("search-error");
 
         if (!input) return;
+
+        const isValid = ALLOWED_CITIES.some(
+          (c) => c.toLowerCase() === input.toLowerCase(),
+        );
+        if (!isValid) {
+          errEl.textContent = "Please select a city from the list.";
+          errEl.style.display = "inline";
+          return;
+        }
 
         label.textContent = "Searching…";
         errEl.style.display = "none";
@@ -713,7 +968,8 @@
 
         initMap(data.lat, data.lon, data.bbox, data.geojson);
 
-        document.getElementById("render-btn").disabled = false;
+        document.getElementById("fema-toggle").disabled = false;
+        document.getElementById("elev-btn").disabled = false;
         document.getElementById("reset-btn").disabled = false;
         document.getElementById("elev-bar").innerHTML =
           '<span id="elev-prompt">Click the map to query elevation</span>';
@@ -723,8 +979,11 @@
         }
       }
 
+      // On map click: drop a marker and query the elevation API for that point
       async function onMapClick(e) {
         const { lat, lng } = e.latlng;
+
+        if (!pointInCityGeojson(lng, lat, currentGeojson)) return;
 
         if (marker) map.removeLayer(marker);
         marker = L.marker([lat, lng]).addTo(map);
@@ -754,6 +1013,7 @@
         }
       }
 
+      // Map elevation in feet to a human-readable risk label and badge class
       function riskInfo(ft) {
         if (ft === null) return { label: "Open water", cls: "water" };
         if (ft < 0)
@@ -763,6 +1023,7 @@
         return { label: "Low flood risk", cls: "low" };
       }
 
+      // Render the elevation bar at the bottom with value, units, and risk badge
       function renderBar(bar, data) {
         const ft = data.elevation_ft;
         const m = data.elevation_m;
@@ -785,8 +1046,12 @@
             <span class="risk-badge ${ri.cls}">${ri.label}</span>`;
       }
 
-      // Initialize map with default view
+      // Boot the map on page load with a default view (Philadelphia)
       initMap(39.95, -75.16, null, null);
     </script>
+    <div id="watermark">
+      <strong>ARC374 Final Project</strong>
+      Created by Ava Daniels, Jessica Hou &amp; Rafael Knispel-Heyworth
+    </div>
   </body>
 </html>
