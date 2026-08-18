@@ -4,6 +4,8 @@ A desktop application for exploring floodplain mitigation scenarios from map ima
 
 > **Authors:** Ava Daniel, Jessica Hou, Rafael Knispel-Heyworth
 
+Video Demo: https://youtu.be/ZinYf3426yw
+
 ## Overview
 
 The app provides a simple graphical interface where a user can:
